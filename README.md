@@ -51,3 +51,12 @@ Once at least two snapshots are loaded, compare the two newest captures:
 ```bash
 python3 compare.py
 ```
+
+## Check data quality
+
+Run `python3 check_data.py` from the project folder to see the total
+predictions, available departure estimates, and missing departure estimates
+for each loaded snapshot. Capture times are displayed in Eastern Time.
+
+For the departure revision rate, divide the number of changed estimates
+by the number of matched pairs with a departure estimate in both snapshots.
