@@ -37,3 +37,17 @@ On November 27, 2026, I collected two Red Line prediction snapshots about
 
 The comparison measures revisions to the MBTA's departure estimates.
 Measuring on-time performance requires scheduled and observed departure times.
+
+## Collect and compare snapshots
+
+Run ingestion and loading together from the project folder:
+
+```bash
+bash pipeline.sh
+```
+
+Once at least two snapshots are loaded, compare the two newest captures:
+
+```bash
+python3 compare.py
+```
