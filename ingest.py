@@ -22,6 +22,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--route", default="Red")
     parser.add_argument("--limit", type=int, choices=range(1, 101), default=10, metavar="1-100")
+    parser.add_argument("--path-only", action="store_true", help="Print only the saved file path")
     args = parser.parse_args()
 
     try:
@@ -36,7 +37,10 @@ def main() -> None:
             output.write("\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Snapshot failed: {error}\n")
-    print(f"Saved {len(payload['data'])} predictions to {path}")
+    if args.path_only:
+        print(path)
+    else:
+        print(f"Saved {len(payload['data'])} predictions to {path}")
 
 
 if __name__ == "__main__":
