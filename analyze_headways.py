@@ -34,7 +34,11 @@ def main():
             ORDER BY pct_longer_than_scheduled DESC NULLS LAST,
                      matched_gaps DESC, station_id, direction
             LIMIT 10
-        """, [args.parquet_file]).show()
+        """, [args.parquet_file])
+
+        print(" | ".join(column[0] for column in db.description))
+        for row in db.fetchall():
+            print(" | ".join(str(value) for value in row))
 
 
 if __name__ == "__main__":
