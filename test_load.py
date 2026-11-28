@@ -12,7 +12,7 @@ LOADER = Path(__file__).resolve().with_name("load.py")
 
 
 class LoadTests(unittest.TestCase):
-    def test_replaying_snapshot_does_not_duplicate_rows(self):
+    def test_replay_skips_duplicates_and_preserves_new_captures(self):
         snapshot = {
             "captured_at": "2025-11-14T13:00:00+00:00",
             "response": {
@@ -47,3 +47,19 @@ class LoadTests(unittest.TestCase):
                 count = db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
 
             self.assertEqual(count, 1)
+
+            snapshot["captured_at"] = "2025-11-14T13:01:00+00:00"
+            later_file = project / "later_snapshot.json"
+            later_file.write_text(json.dumps(snapshot), encoding="utf-8")
+            subprocess.run(
+                [sys.executable, str(LOADER), str(later_file)],
+                cwd=project,
+                check=True,
+            )
+
+            with duckdb.connect(
+                str(project / "data/mbta.duckdb"), read_only=True
+            ) as db:
+                count = db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
+
+            self.assertEqual(count, 2)
