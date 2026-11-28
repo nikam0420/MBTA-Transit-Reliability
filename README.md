@@ -60,3 +60,17 @@ for each loaded snapshot. Capture times are displayed in Eastern Time.
 
 For the departure revision rate, divide the number of changed estimates
 by the number of matched pairs with a departure estimate in both snapshots.
+
+## Run with logging
+
+From the project folder, run:
+
+    bash run_logged.sh
+    tail -n 10 data/pipeline.log
+
+The wrapper logs the snapshot path, DuckDB row count, and run outcome.
+It also returns the pipeline's exit code to the scheduler.
+
+I verified both an on-demand run and an automatic run on a five-minute
+macOS launchd schedule. The first automatic run loaded 100 predictions
+and brought the local DuckDB database to 1,020 rows.
