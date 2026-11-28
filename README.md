@@ -141,3 +141,10 @@ I cleared the load task and its downstream check for a successful run.
 Airflow reused the original 10-prediction JSON snapshot. The second load
 succeeded, the downstream check passed, and the DuckDB row count stayed
 at 1,230. This verified that replaying the snapshot inserted no duplicates.
+
+### Airflow failure verification
+
+In a separate test DAG, I passed a missing snapshot path to the load
+task. Airflow marked load as Failed and check_data as Upstream Failed.
+The validation task had zero attempts, confirming that Airflow blocked
+it when its upstream dependency failed.
