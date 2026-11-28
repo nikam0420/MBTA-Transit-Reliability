@@ -112,3 +112,25 @@ sample size behind each percentage. Results describe November 14, 2025.
 The median observed departure gap was 1.3 minutes shorter on November 17,
 and the 90th-percentile gap was 3.8 minutes shorter. These results describe
 southbound service at Shawmut on the two sampled days.
+
+## Local Airflow workflow
+
+The mbta_predictions DAG runs three tasks in order: ingest, load, and
+check_data. The ingest task saves a raw JSON snapshot. Airflow passes the
+snapshot path to the loader and then to the check, which verifies the
+distinct prediction count for that capture in DuckDB.
+
+With Airflow 3.4.0 installed in a Python 3.12 virtual environment, run
+these commands from the project folder:
+
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    export AIRFLOW_HOME="$PWD/data/airflow"
+    export AIRFLOW__API__HOST=127.0.0.1
+    mkdir -p "$AIRFLOW_HOME/dags"
+    cp dags/mbta_predictions.py "$AIRFLOW_HOME/dags/"
+    airflow standalone
+
+Open http://127.0.0.1:8080, unpause mbta_predictions, and trigger one run.
+In the first verified run, all three tasks succeeded. The check reported
+10 predictions loaded and 10 with departure estimates.
