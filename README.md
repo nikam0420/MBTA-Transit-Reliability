@@ -85,3 +85,19 @@ and brought the local DuckDB database to 1,020 rows.
   database and verified that the row count stayed at 20.
 - Scheduling: verified that macOS launchd started a run automatically
   on a five-minute interval and that the load completed successfully.
+
+## Historical Red Line headway analysis
+
+Headway is the time between consecutive departures. This report compares
+observed and scheduled Red Line headways by station and direction for one
+service day.
+
+Download the MBTA LAMP file and run the report from the project folder:
+
+    mkdir -p data/lamp
+    curl -fSL 'https://performancedata.mbta.com/lamp/subway-on-time-performance-v1/2025-11-14-subway-on-time-performance-v1.parquet' -o data/lamp/2025-11-14.parquet
+    python3 analyze_headways.py data/lamp/2025-11-14.parquet
+
+The percentage uses only gaps with both an observed and a scheduled value.
+The report also shows the number of matched gaps so readers can judge the
+sample size behind each percentage. Results describe November 14, 2025.
