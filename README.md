@@ -148,3 +148,26 @@ In a separate test DAG, I passed a missing snapshot path to the load
 task. Airflow marked load as Failed and check_data as Upstream Failed.
 The validation task had zero attempts, confirming that Airflow blocked
 it when its upstream dependency failed.
+
+## dbt analytics models
+
+The Python loader writes raw predictions to main.predictions. dbt builds
+two DuckDB views from that table:
+
+- analytics.prediction_revisions compares departure estimates across
+  observations of the same prediction.
+- analytics.stop_revision_summary reports the share of comparable
+  estimates that changed and the median size of those changes by stop.
+
+Install dbt-duckdb in a Python 3.12 virtual environment alongside the
+dependencies in requirements.txt. Create data/dbt/profiles.yml with a
+profile named mbta_analytics and a target that uses type: duckdb,
+schema: analytics, and the absolute path to data/mbta.duckdb. Load a
+snapshot first so the source table exists.
+
+From the project folder, run:
+
+    dbt build --project-dir analytics --profiles-dir data/dbt
+
+The build runs both models and three data tests covering missing stop
+IDs, duplicate stop IDs, and invalid revision percentages.

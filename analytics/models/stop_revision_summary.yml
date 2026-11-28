@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stop_revision_summary
+    description: One row per stop with comparable departure prediction observations.
+    columns:
+      - name: stop_id
+        data_tests:
+          - not_null
+          - unique

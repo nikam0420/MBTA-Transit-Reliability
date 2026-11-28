@@ -1,0 +1,5 @@
+name: mbta_analytics
+version: '1.0.0'
+config-version: 2
+profile: mbta_analytics
+model-paths: ["models"]
