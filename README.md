@@ -101,3 +101,14 @@ Download the MBTA LAMP file and run the report from the project folder:
 The percentage uses only gaps with both an observed and a scheduled value.
 The report also shows the number of matched gaps so readers can judge the
 sample size behind each percentage. Results describe November 14, 2025.
+
+### Two-day example: Southbound Shawmut
+
+| Service day | Measured gaps | Median gap | P90 gap |
+|---|---:|---:|---:|
+| 2025-11-14 | 97 | 11.2 min | 22.0 min |
+| 2025-11-17 | 103 | 9.9 min | 18.2 min |
+
+The median observed departure gap was 1.3 minutes shorter on November 17,
+and the 90th-percentile gap was 3.8 minutes shorter. These results describe
+southbound service at Shawmut on the two sampled days.
