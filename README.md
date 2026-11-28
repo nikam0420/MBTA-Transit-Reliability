@@ -134,3 +134,10 @@ these commands from the project folder:
 Open http://127.0.0.1:8080, unpause mbta_predictions, and trigger one run.
 In the first verified run, all three tasks succeeded. The check reported
 10 predictions loaded and 10 with departure estimates.
+
+### Airflow replay verification
+
+I cleared the load task and its downstream check for a successful run.
+Airflow reused the original 10-prediction JSON snapshot. The second load
+succeeded, the downstream check passed, and the DuckDB row count stayed
+at 1,230. This verified that replaying the snapshot inserted no duplicates.
