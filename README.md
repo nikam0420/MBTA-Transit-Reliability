@@ -74,3 +74,14 @@ It also returns the pipeline's exit code to the scheduler.
 I verified both an on-demand run and an automatic run on a five-minute
 macOS launchd schedule. The first automatic run loaded 100 predictions
 and brought the local DuckDB database to 1,020 rows.
+
+## Verification
+
+- Clean-copy run: started with the committed files and an empty database.
+  The pipeline created the database and loaded 100 Red Line predictions.
+- Data quality: 94 of the 100 predictions in that run had a departure
+  estimate. The other 6 were counted as missing.
+- Duplicate prevention: replayed the second snapshot in the original
+  database and verified that the row count stayed at 20.
+- Scheduling: verified that macOS launchd started a run automatically
+  on a five-minute interval and that the load completed successfully.
