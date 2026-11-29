@@ -147,6 +147,17 @@ The Shawmut comparison covers two service days. A longer study would be
 needed to assess recurring patterns. The hosted dashboard displays saved
 results from the CSV files in `demo_data/`.
 
+## Repository guide
+
+| Path | What to look at |
+|---|---|
+| [`ingest.py`](ingest.py) and [`load.py`](load.py) | Fetch MBTA predictions, save raw JSON, and load snapshots into DuckDB with duplicate protection. |
+| [`dags/`](dags/) | Airflow workflow for ingestion, loading, validation, and the dbt build. |
+| [`analytics/`](analytics/) | dbt models and data tests for departure prediction revisions. |
+| [`analyze_headways.py`](analyze_headways.py) | Compares observed and scheduled Red Line departure gaps using historical MBTA data. |
+| [`dashboard.py`](dashboard.py) | Streamlit dashboard for prediction revisions and observed service. |
+| [`demo_data/`](demo_data/) | Saved CSV results used by the hosted dashboard. |
+
 ## Verification
 
 - Clean-copy run: started with the committed files and an empty database.
