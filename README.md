@@ -1,10 +1,17 @@
 # MBTA Transit Reliability Pipeline
 
-**[Live Demo · MBTA Prediction Monitor](https://mbta-transit-reliability-fqrjxhrbnryrjbpawr83av.streamlit.app)**
+**[Try the interactive dashboard](https://mbta-transit-reliability-fqrjxhrbnryrjbpawr83av.streamlit.app)**
 
-A Python and DuckDB pipeline that collects Red Line predictions from the MBTA
-API, loads them into a local database, and calculates how far ahead each
-departure was predicted when the snapshot was captured.
+An end-to-end data engineering project that collects MBTA Red Line departure
+predictions, validates and stores snapshots in DuckDB, and uses dbt to measure
+how estimates change over time. The Streamlit dashboard also compares observed
+train spacing using historical MBTA performance data.
+
+**Sample finding:** At southbound Shawmut, the 90th-percentile gap between
+departures was 22.0 minutes on November 14, 2025, and 18.2 minutes on
+November 17, 2025. The comparison covers those two service days.
+
+The hosted dashboard uses saved analysis data.
 
 ## Run locally
 
