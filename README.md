@@ -171,3 +171,19 @@ From the project folder, run:
 
 The build runs both models and three data tests covering missing stop
 IDs, duplicate stop IDs, and invalid revision percentages.
+
+## Interactive dashboard
+
+From the project folder, with Python 3.12:
+
+    python3 -m venv .venv-dashboard
+    .venv-dashboard/bin/python -m pip install -r requirements-dashboard.txt
+    .venv-dashboard/bin/python -m streamlit run dashboard.py --server.address 127.0.0.1
+
+Demo snapshot mode opens with saved MBTA results and needs no local database.
+Use the prediction tab to compare revision frequency and median change size
+by stop. The observed service tab shows median and P90 departure gaps at
+southbound Shawmut across two service days.
+
+Local database mode uses the dbt views in data/mbta.duckdb and the Shawmut
+CSV exported to data/lamp/shawmut_headways.csv.

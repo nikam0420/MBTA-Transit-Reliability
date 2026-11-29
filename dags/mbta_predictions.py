@@ -51,7 +51,16 @@ def mbta_predictions():
         if total != expected:
             raise ValueError(f"Expected {expected} distinct predictions, found {total}")
 
-    check_data(load(ingest()))
+    @task
+    def build_models() -> None:
+        subprocess.run(
+            [str(project / "data/dbt-venv/bin/dbt"), "build",
+             "--project-dir", "analytics", "--profiles-dir", "data/dbt"],
+            cwd=project,
+            check=True,
+        )
+
+    check_data(load(ingest())) >> build_models()
 
 
 mbta_predictions()
