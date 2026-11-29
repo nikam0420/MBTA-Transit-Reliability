@@ -46,7 +46,12 @@ The dbt views summarize how departure estimates change between captures.
 The historical analysis uses MBTA LAMP data to measure observed gaps between
 departures. The hosted dashboard reads saved CSVs for both views.
 
-## Run locally
+## Quick start · Run the dashboard locally
+The dashboard opens in **Demo snapshot** mode using the CSVs included in
+this repository. You can explore both tabs without setting up Airflow, dbt,
+or a local database.
+
+## Run the data pipeline locally
 
 ```bash
 python3 -m pip install -r requirements.txt
