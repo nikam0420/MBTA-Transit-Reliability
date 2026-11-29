@@ -132,6 +132,21 @@ and brought the local DuckDB database to 1,020 rows.
 | Missing input | The load failed and Airflow blocked downstream validation, which recorded zero attempts. |
 | dbt reconciliation | The detail and stop-level views matched at 696 comparable pairs and 587 changed estimates. |
 
+## Data sources and limitations
+
+| Source | How this project uses it |
+|---|---|
+| [MBTA V3 API](https://api-v3.mbta.com/docs/swagger) | Collects Red Line departure predictions and compares estimates for the same prediction across captures. |
+| [MBTA LAMP Subway Performance Data](https://performancedata.mbta.com/) | Measures observed gaps between southbound departures at Shawmut on November 14 and November 17, 2025. |
+
+Prediction revisions show how often departure estimates changed and by how
+much. Estimating forecast accuracy would require matching those predictions
+to observed departures.
+
+The Shawmut comparison covers two service days. A longer study would be
+needed to assess recurring patterns. The hosted dashboard displays saved
+results from the CSV files in `demo_data/`.
+
 ## Verification
 
 - Clean-copy run: started with the committed files and an empty database.
