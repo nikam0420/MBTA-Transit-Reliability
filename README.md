@@ -23,6 +23,29 @@ The hosted dashboard uses saved analysis data.
 
 ![Median and 90th-percentile departure gaps at southbound Shawmut on November 14 and 17, 2025](./MBTA.png)
 
+## Architecture
+
+```mermaid
+flowchart TD
+    API["MBTA V3 API"] --> Ingest["Ingest predictions"]
+    Ingest --> JSON["Raw JSON snapshot"]
+    JSON --> Load["Load into DuckDB"]
+    Load --> Check["Validate snapshot row count"]
+    Check --> Dbt["Build and test dbt views"]
+    Dbt --> Local["Streamlit local mode"]
+    Dbt --> CSV["Export and bundle demo CSVs"]
+    LAMP["MBTA LAMP historical data"] --> CSV
+    CSV --> Hosted["Hosted Streamlit demo"]
+```
+
+Airflow runs four tasks in order: `ingest`, `load`, `check_data`, and
+`build_models`. It passes the snapshot path between the first three tasks,
+so validation checks the exact capture that was loaded.
+
+The dbt views summarize how departure estimates change between captures.
+The historical analysis uses MBTA LAMP data to measure observed gaps between
+departures. The hosted dashboard reads saved CSVs for both views.
+
 ## Run locally
 
 ```bash
