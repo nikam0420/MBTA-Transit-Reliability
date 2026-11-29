@@ -1,5 +1,7 @@
 # MBTA Transit Reliability Pipeline
 
+**[Live Demo · MBTA Prediction Monitor](https://mbta-transit-reliability-fqrjxhrbnryrjbpawr83av.streamlit.app)**
+
 A Python and DuckDB pipeline that collects Red Line predictions from the MBTA
 API, loads them into a local database, and calculates how far ahead each
 departure was predicted when the snapshot was captured.
