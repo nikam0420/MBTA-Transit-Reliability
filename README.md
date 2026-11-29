@@ -13,6 +13,16 @@ November 17, 2025. The comparison covers those two service days.
 
 The hosted dashboard uses saved analysis data.
 
+## Dashboard preview
+
+### Prediction revisions
+
+![Red Line stops ranked by median absolute change in predicted departure times](./mbta_project.png)
+
+### Observed service
+
+![Median and 90th-percentile departure gaps at southbound Shawmut on November 14 and 17, 2025](./MBTA.png)
+
 ## Run locally
 
 ```bash
