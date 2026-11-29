@@ -122,6 +122,16 @@ I verified both an on-demand run and an automatic run on a five-minute
 macOS launchd schedule. The first automatic run loaded 100 predictions
 and brought the local DuckDB database to 1,020 rows.
 
+## Testing and reliability
+
+| Check | Verified result |
+|---|---|
+| Clean-copy run | Created a fresh DuckDB database and loaded 100 Red Line predictions. |
+| Airflow run | Loaded and validated a snapshot of 10 predictions. |
+| Snapshot replay | Reran the load for the same snapshot. The DuckDB total stayed at 1,230 rows. |
+| Missing input | The load failed and Airflow blocked downstream validation, which recorded zero attempts. |
+| dbt reconciliation | The detail and stop-level views matched at 696 comparable pairs and 587 changed estimates. |
+
 ## Verification
 
 - Clean-copy run: started with the committed files and an empty database.
